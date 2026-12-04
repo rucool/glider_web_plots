@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glider-web-plots"
+version = "0.1.0"
+description = "Generate real-time plots of glider data for the RU-COOL glider operations website."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy==2.5.4",
+    "pandas==3.1.1",
+    "xarray==2026.9.0",
+    "matplotlib==3.11.2",
+    "cartopy==0.26.0",
+    "netcdf4==1.7.5",
+    "cmocean==4.0.3",
+    "scipy==1.18.1",
+    "simplekml==1.3.6",
+    "gsw==3.6.23",
+    "erddapy==3.3.2",
+    "cool_maps==1.1.2",
+    "geopandas==1.2.0",
+    "pyyaml==6.0.3",
+    "python-dateutil",
+]
+
+[tool.setuptools]
+packages = ["glider_web_plots"]
