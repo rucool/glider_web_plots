@@ -24,14 +24,17 @@ from glider_web_plots.loggers import logfile_basename, setup_logger, logfile_dep
 plt.rcParams.update({'font.size': 14})
 
 
-def main(args):
-    deployment = args.deployment
-    mode = args.mode
-    time_range = args.time_range
-    loglevel = args.loglevel.upper()
-    test = args.test
+#def main(args):
+def main(deployment, mode, time_range, loglevel, test):
+    # deployment = args.deployment
+    # mode = args.mode
+    # time_range = args.time_range
+    # loglevel = args.loglevel.upper()
+    # test = args.test
+    loglevel = loglevel.upper()
 
-    logFile_base = logfile_basename()
+    logFile_base = os.path.join(os.path.expanduser('~'), 'glider_proc_log')  # for debugging
+    #logFile_base = logfile_basename()
     logging_base = setup_logger('logging_base', loglevel, logFile_base)
 
     # find the root directory where glider deployments are stored
@@ -172,34 +175,40 @@ def main(args):
 
 
 if __name__ == '__main__':
-    arg_parser = argparse.ArgumentParser(description='Plot profiles of glider data',
-                                         formatter_class=argparse.ArgumentDefaultsHelpFormatter)
+    deployment = 'uvi_01-20261110T1759' # ru29-20260623T2102-profile-sci-rt nrt_SEA044_M121
+    mode = 'rt'  # rt delayed
+    time_range = 'latest'
+    ll = 'info'
+    test = True
+    main(deployment, mode, time_range, ll, test) 
+    # arg_parser = argparse.ArgumentParser(description='Plot profiles of glider data',
+    #                                      formatter_class=argparse.ArgumentDefaultsHelpFormatter)
 
-    arg_parser.add_argument('deployment',
-                            type=str,
-                            help='Glider deployment dataset ID')
+    # arg_parser.add_argument('deployment',
+    #                         type=str,
+    #                         help='Glider deployment dataset ID')
 
-    arg_parser.add_argument('-mode',
-                            dest='mode',
-                            default='rt',
-                            choices=['rt', 'delayed'],
-                            help='Glider data mode (default is rt)')
+    # arg_parser.add_argument('-mode',
+    #                         dest='mode',
+    #                         default='rt',
+    #                         choices=['rt', 'delayed'],
+    #                         help='Glider data mode (default is rt)')
 
-    arg_parser.add_argument('-time_range',
-                            dest='time_range',
-                            default='synoptic',
-                            choices=['synoptic', 'latest'],
-                            help='Time range for plotting (default is synoptic)')
+    # arg_parser.add_argument('-time_range',
+    #                         dest='time_range',
+    #                         default='synoptic',
+    #                         choices=['synoptic', 'latest'],
+    #                         help='Time range for plotting (default is synoptic)')
 
-    arg_parser.add_argument('-l', '--loglevel',
-                            help='Verbosity level',
-                            type=str,
-                            choices=['debug', 'info', 'warning', 'error'],
-                            default='info')
+    # arg_parser.add_argument('-l', '--loglevel',
+    #                         help='Verbosity level',
+    #                         type=str,
+    #                         choices=['debug', 'info', 'warning', 'error'],
+    #                         default='info')
 
-    arg_parser.add_argument('-test', '--test',
-                            help='Point to the environment variable key GLIDER_DATA_HOME_TEST for testing.',
-                            action='store_true')
+    # arg_parser.add_argument('-test', '--test',
+    #                         help='Point to the environment variable key GLIDER_DATA_HOME_TEST for testing.',
+    #                         action='store_true')
 
-    parsed_args = arg_parser.parse_args()
-    sys.exit(main(parsed_args))
+    # parsed_args = arg_parser.parse_args()
+    # sys.exit(main(parsed_args))

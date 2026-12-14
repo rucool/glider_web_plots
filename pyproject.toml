@@ -3,7 +3,7 @@ requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "glider-web-plots"
+name = "glider_web_plots"
 version = "0.1.0"
 description = "Generate real-time plots of glider data for the RU-COOL glider operations website."
 readme = "README.md"
